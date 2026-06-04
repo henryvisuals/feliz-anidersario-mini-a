@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Aniversario Mi Amor - 2 Meses</title>
+    <!-- Meta tags para SEO / Redes Sociales -->
+    <meta name="description" content="Una página especial para celebrar nuestros 2 meses de novios. Te amo infinitamente.">
+    <meta property="og:title" content="Feliz Aniversario Mi Amor">
+    <meta property="og:description" content="Celebrando 2 meses de recuerdos, risas y amor contigo.">
+    <meta property="og:type" content="website">
+    
+    <!-- Google Fonts para una tipografía premium -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome para iconos románticos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Archivo CSS principal -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Canvas para los fondos de partículas (corazones y destellos flotantes) -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Reproductor de Música Flotante Premium -->
+    <div class="music-player-widget" id="music-player">
+        <button class="music-toggle-btn" id="music-btn" aria-label="Reproducir música">
+            <i class="fas fa-music"></i>
+        </button>
+        <span class="music-tooltip">Nuestra canción ❤️</span>
+        <!-- Audio de fondo (Puedes cambiar la URL del src por tu canción favorita) -->
+        <audio id="bg-music" loop>
+            <source src="https://cdn.pixabay.com/audio/2022/05/27/audio_180873a4b0.mp3" type="audio/mp3">
+            Tu navegador no soporta el reproductor de audio.
+        </audio>
+    </div>
+
+    <!-- Barra de progreso de lectura superior -->
+    <div class="scroll-progress" id="scroll-progress-bar"></div>
+
+    <!-- 1. PANTALLA DE BENVENIDA (HERO) -->
+    <header class="welcome-section" id="inicio">
+        <div class="glass-container hero-card fade-in-up">
+            <div class="heart-pulse-icon">
+                <i class="fas fa-heart"></i>
+            </div>
+            <h1 class="main-title">❤️ Feliz Aniversario Mi Amor ❤️</h1>
+            <p class="subtitle">Ya son 2 meses contigo</p>
+            <div class="divider"></div>
+            <p class="quote-text">
+                "Dos meses parecen poco para el mundo, pero para mí han sido suficientes para descubrir a una persona increíble que ilumina mis días."
+            </p>
+            <a href="#galeria" class="btn-glow" id="open-btn">
+                <span>Abrir nuestra historia</span>
+            </a>
+        </div>
+        <div class="scroll-down-arrow">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. GALERÍA DE FOTOS -->
+        <section class="gallery-section scroll-reveal" id="galeria">
+            <div class="section-header">
+                <h2 class="section-title">Nuestros Recuerdos ❤️</h2>
+                <p class="section-subtitle">"Cada fotografía guarda un momento que jamás quiero olvidar."</p>
+            </div>
+            
+            <div class="carousel-container glass-container">
+                <div class="carousel-track-container">
+                    <ul class="carousel-track" id="carousel-track">
+                        <!-- Diapositivas de fotos -->
+                        <li class="carousel-slide active">
+                            <img src="img/foto1.jpg" alt="Recuerdo de nosotros 1">
+                            <div class="slide-caption">A tu lado la vida es más bonita ✨</div>
+                        </li>
+                        <li class="carousel-slide">
+                            <img src="img/foto2.jpg" alt="Recuerdo de nosotros 2">
+                            <div class="slide-caption">Tus abrazos son mi lugar favorito 🧸</div>
+                        </li>
+                        <li class="carousel-slide">
+                            <img src="img/foto3.jpg" alt="Recuerdo de nosotros 3">
+                            <div class="slide-caption">Cada risa compartida no tiene precio 💫</div>
+                        </li>
+                        <li class="carousel-slide">
+                            <img src="img/foto4.jpg" alt="Recuerdo de nosotros 4">
+                            <div class="slide-caption">Construyendo nuestra propia historia 🗺️</div>
+                        </li>
+                        <li class="carousel-slide">
+                            <img src="img/foto5.jpg" alt="Recuerdo de nosotros 5">
+                            <div class="slide-caption">Te amo más de lo que imaginas ❤️</div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Botones de Control -->
+                <button class="carousel-btn btn-left" id="prev-btn" aria-label="Foto anterior">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="carousel-btn btn-right" id="next-btn" aria-label="Siguiente foto">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                
+                <!-- Indicadores (Puntos) -->
+                <div class="carousel-nav" id="carousel-nav">
+                    <button class="carousel-indicator active"></button>
+                    <button class="carousel-indicator"></button>
+                    <button class="carousel-indicator"></button>
+                    <button class="carousel-indicator"></button>
+                    <button class="carousel-indicator"></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. NUESTRA HISTORIA -->
+        <section class="history-section scroll-reveal" id="historia">
+            <div class="section-header">
+                <h2 class="section-title">Nuestra Historia</h2>
+                <p class="section-subtitle">
+                    "Desde que llegaste a mi vida, cada día tiene más sentido. Cada conversación, cada risa y cada momento compartido se han convertido en recuerdos que guardo con mucho cariño."
+                </p>
+            </div>
+
+            <!-- Línea de tiempo romántica -->
+            <div class="timeline">
+                <div class="timeline-line"></div>
+                
+                <!-- Hito 1: El comienzo (Cada 4) -->
+                <div class="timeline-item left-item scroll-reveal-left">
+                    <div class="timeline-dot"><i class="fas fa-sparkles"></i></div>
+                    <div class="timeline-content glass-container">
+                        <span class="timeline-date">4 de Abril de 2026</span>
+                        <h3>El Comienzo ✨</h3>
+                        <p>El día que todo cambió. Cuando nuestras miradas se cruzaron y supimos que este sería el inicio de algo maravilloso. Un comienzo tímido, pero lleno de ilusiones que hoy se transforman en una hermosa realidad.</p>
+                    </div>
+                </div>
+
+                <!-- Hito 2: Primer Mes -->
+                <div class="timeline-item right-item scroll-reveal-right">
+                    <div class="timeline-dot"><i class="fas fa-heart"></i></div>
+                    <div class="timeline-content glass-container">
+                        <span class="timeline-date">4 de Mayo de 2026</span>
+                        <h3>Primer Mes Juntos 💕</h3>
+                        <p>Un mes de conocernos más profundamente, de mensajes que nos hacían sonreír al celular, de llamadas largas de noche y de descubrir que cada segundo a tu lado corre demasiado de prisa. ¡Confirmamos lo bien que encajamos!</p>
+                    </div>
+                </div>
+
+                <!-- Hito 3: Segundo Mes (Hoy) -->
+                <div class="timeline-item left-item scroll-reveal-left">
+                    <div class="timeline-dot"><i class="fas fa-infinity"></i></div>
+                    <div class="timeline-content glass-container">
+                        <span class="timeline-date">4 de Junio de 2026</span>
+                        <h3>Segundo Mes: Nuestro Amor Hoy 🌹</h3>
+                        <p>Hoy cumplimos 2 hermosos meses. Hemos compartido secretos, metas, días felices y otros un poco complejos, pero siempre apoyándonos. Cada día aprecio más la suerte de tenerte en mi vida como mi novia. ¡Feliz aniversario, mi amorcito!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. CARTA DE AMOR (SOBRE ANIMADO) -->
+        <section class="letter-section scroll-reveal" id="carta">
+            <div class="section-header">
+                <h2 class="section-title">Una carta para ti mi amor Juanita</h2>
+                <p class="section-subtitle">Haz clic en el sobre para abrir la carta especial que escribí con el corazón.</p>
+            </div>
+
+            <!-- Estructura del Sobre Interactivo -->
+            <div class="envelope-wrapper">
+                <div class="envelope" id="envelope">
+                    <!-- Solapa superior del sobre -->
+                    <div class="envelope-flap"></div>
+                    <!-- Papel de la carta dentro del sobre -->
+                    <div class="envelope-letter" id="envelope-letter">
+                        <div class="letter-paper">
+                            <div class="letter-header">
+                                <h3>Mi amorr:</h3>
+                                <span class="letter-date">4 de Junio, 2026</span>
+                            </div>
+                            <div class="letter-body">
+                                <p>Hoy celebramos dos meses juntos y quiero aprovechar este momento para recordarte cuánto significas para mí.</p>
+                                <p>Gracias por cada sonrisa que me regalas, por tu paciencia, por tu cariño y por acompañarme incluso en los días difíciles.</p>
+                                <p>Desde que llegaste a mi vida, muchas cosas cambiaron para mejor. Me haces sentir feliz, me das tranquilidad y me inspiras a ser una mejor persona cada día.</p>
+                                <p>Admiro tu forma de ser, tu manera de ver la vida y todos esos pequeños detalles que te hacen única.</p>
+                                <p>Quiero que sepas que valoro cada instante contigo, cada conversación, cada broma y cada recuerdo que hemos construido juntos.</p>
+                                <p>Tal vez no siempre soy el mejor novio.</p>
+                                <p>A veces me equivoco, a veces no encuentro las palabras correctas o no actúo de la manera perfecta.</p>
+                                <p>Pero hay algo que nunca cambia:</p>
+                                <p class="highlight-love">Te amo con todo mi corazón.</p>
+                                <p>Te amo más de lo que puedo expresar con palabras y cada día mi cariño por ti sigue creciendo.</p>
+                                <p>Gracias por estos hermosos dos meses.</p>
+                                <p>Espero seguir construyendo recuerdos, sueños y momentos inolvidables contigo.</p>
+                                <p>Feliz aniversario, mi amor.</p>
+                            </div>
+                            <div class="letter-footer">
+                                <p class="love-signature">❤️ Te amo infinitamente ❤️</p>
+                                <button class="btn-close-letter" id="close-letter-btn">Cerrar y guardar</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Caras delanteras del sobre que cubren el papel -->
+                    <div class="envelope-pocket"></div>
+                    <!-- Sello de corazón que abre el sobre -->
+                    <div class="envelope-seal" id="envelope-seal">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. RAZONES POR LAS QUE TE AMO -->
+        <section class="reasons-section scroll-reveal" id="razones">
+            <div class="section-header">
+                <h2 class="section-title">Razones por las que te amo</h2>
+                <p class="section-subtitle">Estas son solo algunas de las miles de cosas que me enamoran de ti cada día.</p>
+            </div>
+
+            <div class="reasons-grid">
+                <!-- Razón 1 -->
+                <div class="reason-card glass-container">
+                    <div class="reason-icon"><i class="fas fa-face-smile-beam"></i></div>
+                    <h3>❤️ Tu sonrisa</h3>
+                    <p>Tiene el poder mágico de iluminar mis días más grises y llenarme de una paz inexplicable en un solo segundo.</p>
+                </div>
+                <!-- Razón 2 -->
+                <div class="reason-card glass-container">
+                    <div class="reason-icon"><i class="fas fa-wand-magic-sparkles"></i></div>
+                    <h3>❤️ Tu forma de ser</h3>
+                    <p>Esa combinación perfecta de dulzura, autenticidad e inteligencia que te hace ser una mujer completamente única.</p>
+                </div>
+                <!-- Razón 3 -->
+                <div class="reason-card glass-container">
+                    <div class="reason-icon"><i class="fas fa-hand-holding-heart"></i></div>
+                    <h3>❤️ Tu cariño</h3>
+                    <p>La calidez de tus abrazos y tus pequeños gestos afectuosos que me hacen sentir el novio más afortunado del planeta.</p>
+                </div>
+                <!-- Razón 4 -->
+                <div class="reason-card glass-container">
+                    <div class="reason-icon"><i class="fas fa-hourglass-half"></i></div>
+                    <h3>❤️ Tu paciencia</h3>
+                    <p>Tu capacidad para comprenderme, escucharme y apoyarme incluso cuando me equivoco o no encuentro el camino correcto.</p>
+                </div>
+                <!-- Razón 5 -->
+                <div class="reason-card glass-container">
+                    <div class="reason-icon"><i class="fas fa-users-rays"></i></div>
+                    <h3>❤️ Tu compañía</h3>
+                    <p>Cualquier plan es perfecto si es a tu lado. Simplemente conversar contigo hace que todo momento valga la pena.</p>
+                </div>
+                <!-- Razón 6 -->
+                <div class="reason-card glass-container">
+                    <div class="reason-icon"><i class="fas fa-sun"></i></div>
+                    <h3>❤️ Tu manera de hacer mis días mejores</h3>
+                    <p>Con un solo mensaje o una palabra de aliento logras cambiar mi energía y motivarme a ser una mejor persona.</p>
+                </div>
+                <!-- Razón 7 -->
+                <div class="reason-card glass-container">
+                    <div class="reason-icon"><i class="fas fa-infinity"></i></div>
+                    <h3>❤️ Todo lo que eres</h3>
+                    <p>Amo cada detalle, virtud y pequeña imperfección que te hace ser tú. Eres el regalo más bonito que la vida me ha dado.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. CONTADOR DE TIEMPO -->
+        <section class="counter-section scroll-reveal" id="contador">
+            <div class="section-header">
+                <h2 class="section-title">Tiempo que llevamos juntos</h2>
+                <p class="section-subtitle">Cada segundo a tu lado cuenta como el regalo más hermoso de mi vida.</p>
+            </div>
+
+            <!-- Reloj del Contador -->
+            <div class="countdown-container glass-container">
+                <div class="countdown-grid">
+                    <!-- Meses -->
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="months">00</div>
+                        <div class="countdown-label">Meses</div>
+                    </div>
+                    <!-- Días -->
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="days">00</div>
+                        <div class="countdown-label">Días</div>
+                    </div>
+                    <!-- Horas -->
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="hours">00</div>
+                        <div class="countdown-label">Horas</div>
+                    </div>
+                    <!-- Minutos -->
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="minutes">00</div>
+                        <div class="countdown-label">Minutos</div>
+                    </div>
+                    <!-- Segundos -->
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="seconds">00</div>
+                        <div class="countdown-label">Segundos</div>
+                    </div>
+                </div>
+                <div class="countdown-footer">
+                    <p>Desde el 4 de Abril de 2026 ❤️</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. MENSAJE FINAL -->
+        <section class="final-section scroll-reveal" id="final">
+            <div class="glass-container final-card">
+                <div class="heart-pulse-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <h2 class="final-title">Gracias por estos 2 meses ❤️</h2>
+                <p class="final-text">
+                    "Si estos dos meses han sido tan hermosos, no puedo imaginar todo lo maravilloso que nos espera más adelante."
+                </p>
+                <div class="signature">Con amor, tu novio Henry 🤵</div>
+                <button class="btn-glow" id="rain-trigger-btn">
+                    <span>¡Haz llover corazones! ❤️</span>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>Hecho con amor para Juanita &copy; 2026. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- Archivo JS principal -->
+    <script src="script.js"></script>
+</body>
+</html>
